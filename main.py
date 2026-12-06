@@ -1,29 +1,21 @@
-from src.ticket_classifier import ClassifyTicket
+from ticketagent.modern.rulebased_classifier import RuleBasedClassification
+from ticketagent.modern.llmbased_classifier import LlmBasedClassification
+from ticketagent.modern.ticket_service import TicketService
+
 
 def main():
-    tickets = [
-        "Customer cannot login",
-        "Security alert triggered",
-        "Payment transaction failed",
-        "Network connection unavailable",
-        "Database connection timeout",
-        "Email delivery failed",
-        "Customer cannot LOGIN",
-        "Customer cannot login after a database failure.",
-        "Unable to update profile",
-        "",
-        "   ",
-        None,
-    ]
 
-    for ticket in tickets:
-        try:
-            classifier = ClassifyTicket(ticket)
-        except (TypeError, ValueError) as error:
-            print(f"{ticket!r} -> {type(error).__name__}: {error}")
-            continue
+    # Different LLM providers have different APIs. By defining a common interface, your application can work with multiple providers without depending directly on their individual implementations.
 
-        print(f"{ticket!r} -> {classifier.assign_team()}")
+    # We can implement the clasify method with two different type of implementation, that we can call based on a condition
+
+    # rule based classification passed ()
+    service = TicketService(RuleBasedClassification())
+    print(service.assign_ticket("getting login issue"))
+
+    # passing llm based classification
+    service = TicketService(LlmBasedClassification())
+    print(service.assign_ticket("getting login issue"))
 
 
 if __name__ == "__main__":

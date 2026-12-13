@@ -1,6 +1,6 @@
-from src.phase_01.chapter_002.classifiers.base import TicketClassifier
-from src.phase_01.chapter_002.classifiers.rule_based import RuleBasedClassifier
-from src.phase_01.chapter_002.classifiers.mock_llm import MockLLMClassifier
+from .classifiers.base import TicketClassifier
+from .classifiers.rule_based import RuleBasedClassifier
+from .classifiers.mock_llm import MockLLMClassifier
 
 
 class ClassifierFactory:

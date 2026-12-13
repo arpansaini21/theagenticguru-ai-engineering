@@ -1,13 +1,6 @@
-import sys
-from pathlib import Path
 
-if not __package__:
-    # Direct script execution starts with the chapter directory on the import path.
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-
-from src.phase_01.chapter_002.factory import ClassifierFactory
-from src.phase_01.chapter_002.services.ticket_service import TicketService
-
+from lessons.lesson_002.src.factory import ClassifierFactory
+from lessons.lesson_002.src.services.ticket_service import TicketService
 
 
 def main():

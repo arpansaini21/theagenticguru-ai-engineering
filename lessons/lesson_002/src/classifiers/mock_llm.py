@@ -1,5 +1,5 @@
-from src.phase_01.chapter_002.classifiers.base import TicketClassifier
-from src.phase_01.chapter_002.classifiers.rule_based import RuleBasedClassifier
+from .base import TicketClassifier
+from .rule_based import RuleBasedClassifier
 
 
 class MockLLMClassifier(TicketClassifier):

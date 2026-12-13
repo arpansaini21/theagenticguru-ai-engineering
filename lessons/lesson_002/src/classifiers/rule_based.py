@@ -1,4 +1,4 @@
-from src.phase_01.chapter_002.classifiers.base import TicketClassifier
+from .base import TicketClassifier
 
 
 class RuleBasedClassifier(TicketClassifier):

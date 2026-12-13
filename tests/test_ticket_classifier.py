@@ -1,6 +1,6 @@
 import unittest
 
-from ticketagent.modern.ticket_classifier import ClassifyTicket
+from phase_01.chapter_002.classifiers.base import ClassifyTicket
 
 
 class TestClassifyTicket(unittest.TestCase):

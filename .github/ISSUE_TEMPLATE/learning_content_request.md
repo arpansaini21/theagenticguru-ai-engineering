@@ -1,4 +1,3 @@
-
 ---
 name: Learning Content Request
 about: Suggest a new article, tutorial, exercise, or project

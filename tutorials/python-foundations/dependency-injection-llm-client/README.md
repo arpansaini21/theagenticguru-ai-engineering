@@ -1,21 +1,32 @@
-# Dependency Injection for an LLM Client
 
-Pass a client into `ask()` so the caller chooses how to answer a question.
-The demo uses an offline echo client. The tests inject a mock to verify
-the prompt without making API calls.
+## Prerequisites
 
-## Run locally
+- Python 3.12 or newer
+- UV package manager
 
-From this directory, use Python 3.10 or newer and uv.
+## Run Locally
 
-```sh
-uv run --locked python src/main.py
-uv run --locked python -m unittest discover -s tests
+Install dependencies:
+
+```bash
+uv sync --locked
 ```
 
-The demo prints `Echo: What is dependency injection?` and both tests should pass.
+Run the example:
 
-## Exercise
+```bash
+uv run --locked python src/main.py
+```
 
-Write a client whose `complete()` method returns a fixed answer. Pass it
-to `ask()` without changing the function and test the result.
+Run unit tests:
+
+```bash
+uv run --locked pytest
+```
+
+Validate code quality:
+
+```bash
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+```

@@ -1,0 +1,67 @@
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Python implementations
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      UV_PYTHON: "3.12"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install UV
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          require-checksums: true
+
+      - name: Install Python
+        run: uv python install 3.12
+
+      - name: Validate tutorials and projects
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -d '' manifests < <(
+            git ls-files -z -- \
+              ':(glob)tutorials/**/pyproject.toml' \
+              ':(glob)projects/**/pyproject.toml'
+          )
+
+          if (( ${#manifests[@]} == 0 )); then
+            echo "No Python implementations found."
+            exit 1
+          fi
+
+          for manifest in "${manifests[@]}"; do
+            directory="$(dirname "$manifest")"
+
+            echo "Validating: $directory"
+
+            (
+              cd "$directory"
+
+              uv sync --locked
+              uv run --locked pytest
+              uv run --locked ruff check .
+              uv run --locked ruff format --check .
+            )
+          done

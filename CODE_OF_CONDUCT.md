@@ -3,12 +3,8 @@
 
 ## Our Commitment
 
-TheAgenticGuru is committed to providing a welcoming,
-inclusive, respectful, and collaborative learning
-environment for everyone.
-
-We encourage participation regardless of experience,
-background, identity, or technical expertise.
+TheAgenticGuru is committed to providing a welcoming, inclusive, respectful, and collaborative learning environment for everyone.
+We encourage participation regardless of experience, background, identity, or technical expertise.
 
 ## Expected Behavior
 
@@ -30,24 +26,14 @@ background, identity, or technical expertise.
 
 ## Maintainer Responsibilities
 
-Maintainers are responsible for promoting a respectful
-community and addressing reported violations fairly.
-
-They may remove inappropriate content, issue warnings,
-or restrict participation when necessary.
+Maintainers are responsible for promoting a respectful community and addressing reported violations fairly.
+They may remove inappropriate content, issue warnings, or restrict participation when necessary.
 
 ## Reporting
 
-Concerns or violations should be reported privately to
-the project maintainer at:
-
-[PROJECT_CONTACT_EMAIL]
-
-Reports will be handled with discretion and respect
-for the privacy of those involved.
+Concerns or violations should be reported privately to the project maintainer at: theagenticguru@gmail.com
+Reports will be handled with discretion and respect for the privacy of those involved.
 
 ## Scope
 
-This Code of Conduct applies to repository discussions,
-issues, pull requests, and other official community
-spaces associated with TheAgenticGuru.
+This Code of Conduct applies to repository discussions, issues, pull requests, and other official community spaces associated with TheAgenticGuru.

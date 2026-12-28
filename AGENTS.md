@@ -11,26 +11,60 @@
 
 ## Project Structure
 
-The root `README.md` outlines six learning paths. Place tutorials under the matching topic in `tutorials/`, such as `tutorials/python-foundations/` or `tutorials/rag/`. Place standalone projects under `projects/beginner/`, `projects/intermediate/`, or `projects/advanced/` based on the knowledge learners need to get started.
+Match tutorials to the root README’s learning paths, such as `tutorials/python-foundations/` or `tutorials/rag/`. Group projects by prerequisite knowledge under `projects/beginner/`, `projects/intermediate/`, or `projects/advanced/`.
 
-Give each example its own directory with a `README.md`, source files, and any required dependencies listed in a manifest. Keep tests in a local `tests/` directory and sample inputs or diagrams in `assets/`. Remove any existing `.gitkeep` when adding its first substantive file.
+Give each example its own directory and README. Store sample inputs and diagrams in `assets/`. Remove existing `.gitkeep` files when adding content.
+
+## Proposed Engineering Standards
+
+| Component | Standard |
+| --- | --- |
+| Language | Python |
+| Compatibility baseline | Python 3.12 (proposed) |
+| Dependency management | uv |
+| Project configuration | `pyproject.toml` |
+| Dependency locking | `uv.lock` |
+| Unit testing | pytest |
+| Formatting and linting | Ruff |
+| Code layout | `src/` and `tests/` |
+| Documentation | Markdown |
+| Version control | Git and GitHub |
+| CI/CD | GitHub Actions |
+| Code license | MIT |
+
+Python 3.12 is provisional. Follow each example’s `requires-python` setting until the baseline is finalized.
 
 ## Local Development
 
-The repository has no shared build or run command. Document prerequisites, setup steps, and expected output in each example’s README. For a Python example with `requirements.txt` and `main.py`, run these commands from its directory.
+Use uv for Python dependency and environment management.
 
-- `python3 -m venv .venv` creates an isolated environment.
-- `source .venv/bin/activate` activates it in Bash or Zsh.
-- `python -m pip install -r requirements.txt` installs dependencies.
-- `python main.py` runs the example.
+Each tutorial or project must maintain its own `pyproject.toml` and `uv.lock`.
+
+Run commands from the relevant tutorial or project directory.
+
+- `uv sync --locked` installs locked dependencies.
+- `uv run pytest` executes unit tests.
+- `uv run ruff check .` performs linting.
+- `uv run ruff format --check .` validates formatting.
+
+Document prerequisites, execution commands, and expected outputs in each implementation's README.
 
 ## Coding Style and Naming
 
-Follow PEP 8 for Python. Use four spaces per indentation level, `snake_case` for modules and functions, and `PascalCase` for classes. No repository-wide formatter or linter is configured.
+- Follow PEP 8.
+- Use `snake_case` for Python functions and modules.
+- Use `PascalCase` for classes.
+- Use descriptive names and appropriate type hints.
+- Prefer simple, readable, testable implementations.
+- Use Ruff for code formatting and linting.
 
 ## Testing
 
-No shared test framework or coverage threshold is configured. For Python examples using the standard library, name files `test_*.py` and run `python -m unittest discover -s tests`. Cover the documented workflow and at least one failure case. Mock external model calls so tests can run without credentials or charges.
+- Use pytest as the standard testing framework.
+- Place tests inside the local `tests/` directory.
+- Cover expected behavior and relevant failure scenarios.
+- Mock external APIs and LLM calls during unit testing.
+- Unit tests must not require API credentials, network access, or paid services.
 
 ## Commits and Pull Requests
 

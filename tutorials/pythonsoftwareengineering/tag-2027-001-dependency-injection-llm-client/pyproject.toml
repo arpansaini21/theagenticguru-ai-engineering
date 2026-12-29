@@ -4,11 +4,18 @@ name = "dependency-injection-llm-client"
 version = "0.1.0"
 description = "Learn dependency injection through a testable LLM client"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pytest>=9.2.0",
+]
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["llm*", "service*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = ["src"]
 
 [tool.ruff]
 target-version = "py312"

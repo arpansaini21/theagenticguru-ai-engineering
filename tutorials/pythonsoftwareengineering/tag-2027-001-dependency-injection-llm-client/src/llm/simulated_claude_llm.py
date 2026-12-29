@@ -1,7 +1,8 @@
 from base_llm import BaseLLM
 
+
 class SimulatedClaudeLLM(BaseLLM):
-    '''
+    """
     SimulatedClaudeLLM is a concrete implementation of the BaseLLM abstract class.
     It simulates the behavior of a Claude LLM for demonstration purposes.
 
@@ -11,17 +12,16 @@ class SimulatedClaudeLLM(BaseLLM):
     Note:
     - SimulatedClaudeLLM can be instantiated and used to generate text based on prompts.
     - The `generate` method in this class overrides the abstract method defined in BaseLLM.
-    '''
+    """
 
     def generate(self, prompt: str) -> str:
-        '''Generates simulated text based on the given prompt.
+        """Generates simulated text based on the given prompt.
         This method provides a simple simulation of text generation for demonstration purposes.
         Args:
             prompt (str): The input prompt for text generation.
         Returns:
             str: The simulated generated text based on the input prompt.
-        '''
+        """
         # Simulated response generation logic
         simulated_response = f"Simulated Claude LLM response to the prompt: '{prompt}'"
-        return simulated_response   
-    
+        return simulated_response

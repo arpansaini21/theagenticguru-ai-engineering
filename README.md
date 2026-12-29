@@ -36,11 +36,20 @@ implementations will be added incrementally.
 3. Experiment with the code and complete the exercises.
 4. Share feedback and contribute improvements.
 
+
+## Tutorial Code Writing Principles
+
+1. Every tutorial must be independently executable.
+2. Tutorials must not depend directly on other tutorials.
+3. Published tutorial implementations should remain stable, except for reviewed corrections.
+4. Reusable production code belongs in projects/.
+5. Git tags and releases remain useful for repository-level milestones but are not required for accessing individual tutorials.
+
+
+
 ## Projects and Tutorials
 
-The repository is actively evolving. Validated projects,
-tutorials, and code examples will be organized here as
-they become available.
+The repository is actively evolving. Validated projects, tutorials, and code examples will be organized here as they become available.
 
 ## Community
 
@@ -58,3 +67,5 @@ This repository is licensed under the [MIT License](LICENSE).
 
 [Website](https://theagenticguru.com) |
 [GitHub](https://github.com/arpansaini21)
+
+

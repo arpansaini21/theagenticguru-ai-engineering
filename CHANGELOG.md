@@ -7,6 +7,17 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Added tutorial `TAG-2027-001`: Dependency Injection in Python —
+  Build a Testable LLM Client.
+- Introduced the `BaseLLM` abstract class to standardize LLM provider behavior.
+- Implemented simulated OpenAI, Claude, and fake LLM clients
+  without requiring API credentials.
+- Implemented `TicketService` using constructor-based dependency injection.
+- Added seven unit tests covering ticket classification and LLM interactions.
+- Added tutorial documentation, learning objectives, and a hands-on exercise.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added
